@@ -96,7 +96,8 @@
         let v = val(x); if (x.pre) v = [x.pre === 'tag' ? rec.h.tag : v, x.pre === 'tag' ? v : fmt(rec.h[x.pre])].filter(Boolean).join(x.pre === 'tag' ? ' – ' : ', ');
         const pv = rec.v['pre:' + k0]; if (pv) v = `Resultado: ${pv.toUpperCase()}. ${v}`;
         const before = new Set(used); cellsOf(x.k).forEach((c) => (x.t === 'area' || c.r[3] > 30 && v.length > 40 ? block(c, v, x.ln, x.l) : put(c, v, { l: x.l })));
-        if (arr(x.k).length > 1) { used.clear(); before.forEach((z) => used.add(z)); }
+        if (x.k2) cellsOf(x.k2).forEach((c) => put(c, x.m2[v])); // dato asociado a la opción elegida (CUIT)
+        if (arr(x.k).length > 1 || x.k2) { used.clear(); before.forEach((z) => used.add(z)); }
       });
       else if (s.t === 'table') s.rows.forEach((r, ri) => { if (s.log && !(rec.rows[f.sec.indexOf(s)] > ri)) return; r.c.forEach((c) => {
         if (c.t === 'pick') return pick(c.m, rec.v[c.k], 'x');

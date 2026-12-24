@@ -34,7 +34,7 @@ def allkeys(f):
     for s in f['sec']:
         for x in s.get('f', []) if s['t'] == 'fields' else []:
             if x['t'] == 'pick': [add(v, 'mark') for v in x['m'].values()]
-            else: add(x['k'])
+            else: add(x['k']); add(x.get('k2'))
         for r in s.get('rows', []) if s['t'] in ('table', 'matrix') else []:
             if s['t'] == 'matrix': [add(v, 'mark') for v in r['m'].values()]; continue
             for c in r['c']:

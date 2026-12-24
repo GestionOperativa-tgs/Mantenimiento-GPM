@@ -1,1 +1,1 @@
-var APPV = 'mtto-tgs-v1';
+var APPV = 'mtto-tgs-v2';
