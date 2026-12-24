@@ -239,6 +239,9 @@ def build_xlsx(f):
         for (s, a) in outk:
             if s not in prot: S(s).getCellRangeByName(a).clearContents(1 | 2 | 4 | 16)
         if f['id'] == 'B1C15-PAT':
+            for r in (45, 85, 125, 165):   # el registro siempre lo emite Mantenimiento (el original decía IDM)
+                c = S(3).getCellRangeByName(f'A{r}'); q = c.createTextCursor(); t = c.String; n = t.index('IDM')
+                q.gotoStart(False); q.goRight(n, False); q.goRight(3, True); w = q.CharWeight; c.insertString(q, 'Mantenimiento', True); q.CharWeight = 100
             S(1).getCellRangeByName('E3').String = 'C.P.'; S(2).getCellRangeByName('G3').String = 'C.P.'; S(3).getCellRangeByName('G3').String = 'C.P.'
         doc.calculateAll()
         locked = {k for k, role in ks.items() if role == 'in' and split(k)[0] in prot and not split(k)[2] and S(split(k)[0]).getCellRangeByName(split(k)[1]).getCellByPosition(0, 0).String.strip()}
