@@ -252,7 +252,7 @@ form('TE-IT-M-0108-F04', VA, 'TE-IT-M-0108-F04', 'Válvulas de seguridad en lín
 def sina(t, rows, si, na): return dict(t='check', title=t, opts={'SI': 'SÍ', 'NA': 'N/A'}, mark='x', items=[dict(n='', q=q, k=f'0!c.{si}{r}', m={'SI': f'0!{si}{r}', 'NA': f'0!{na}{r}'}) for q, r in rows])
 form('TE-IT-V-0346-F02', VA, 'TE-IT-V-0346-F02', 'Line break · Engrase y F. de purga', 'TE_IT_V_0346_F02', [('F-PGTO-346-02',)], [
     fields('Ubicación', [F('Progresiva', 'L12', prog=1)]),
-    *[fields(f'Pérdidas {n}', [pick('Resultado: ¿fugas detectadas?', {'SI': f'0!C{r}', 'NO': f'0!D{r}'}, k=f'0!fuga{r}'), pick('Reparación', {'Reparada': f'0!E{r}', 'No reparada': f'0!F{r}'}, k=f'0!rep{r}'), F('Método de inspección', f'G{r}:I{r}'), F('Observaciones', f'J{r}:L{r}')]) for n, r in (('internas', 23), ('externas', 25))],
+    *[fields(f'Pérdidas {n}', [pick(f'Resultado: ¿fugas {n} detectadas?', {'SI': f'0!C{r}', 'NO': f'0!D{r}'}, k=f'0!fuga{r}', req=1), pick('Reparación', {'Reparada': f'0!E{r}', 'No reparada': f'0!F{r}'}, k=f'0!rep{r}'), F('Método de inspección', f'G{r}:I{r}'), F('Observaciones', f'J{r}:L{r}')]) for n, r in (('internas', 23), ('externas', 25))],
     fields('Tipos', [F('Tipo de válvula de línea', 'B31:D31'), F('Tipo de controlador', 'G31:H31'), F('Tipo de actuador', 'J31:L31'), sel('Tipo de válvulas manuales', 'C38:D38', ['ESFÉRICA', 'MTL', 'ESFÉRICA / MTL'])]),
     sina('Válvula de línea', [('Engrase', 33), ('Operación', 34), ('Purgado de fondo de válvula', 35), ('Verificación de sellos de válvula', 36)], 'C', 'D'),
     sina('Válvulas manuales', [('Prueba de válvula', 40), ('Limpieza', 41), ('Engrase / lubricación', 42), ('Engrase / operador', 43)], 'C', 'D'),
