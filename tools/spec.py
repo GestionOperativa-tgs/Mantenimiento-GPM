@@ -249,6 +249,20 @@ form('TE-IT-M-0108-F04', VA, 'TE-IT-M-0108-F04', 'Válvulas de seguridad en lín
     check('Verificación anual', range(18, 21), dict(SI='O', NO='P', NA='Q'), 'R:W', txt='C', lab=AP), check('Mantenimiento', range(22, 25), dict(SI='O', NO='P', NA='Q'), 'R:W', txt='C', lab=SN),
     fields('Notas', [area('Notas', 'C25:W31', 7)])],
     dict(resp='D8:L8', fecha='P8:R8', tag='F10:L10', base='P11:W11', inst='F15:L15', equipo='F16:L16'), [('Relevó', None)], icon='psv', bl=dict(base='Planta', inst='Ubicación técnica'))
+def sina(t, rows, si, na): return dict(t='check', title=t, opts={'SI': 'SÍ', 'NA': 'N/A'}, mark='x', items=[dict(n='', q=q, k=f'0!c.{si}{r}', m={'SI': f'0!{si}{r}', 'NA': f'0!{na}{r}'}) for q, r in rows])
+form('TE-IT-V-0346-F02', VA, 'TE-IT-V-0346-F02', 'Line break · Engrase y F. de purga', 'TE_IT_V_0346_F02', [('F-PGTO-346-02',)], [
+    fields('Ubicación', [F('Progresiva', 'L12', prog=1)]),
+    *[fields(f'Pérdidas {n}', [pick('Resultado: ¿fugas detectadas?', {'SI': f'0!C{r}', 'NO': f'0!D{r}'}, k=f'0!fuga{r}'), pick('Reparación', {'Reparada': f'0!E{r}', 'No reparada': f'0!F{r}'}, k=f'0!rep{r}'), F('Método de inspección', f'G{r}:I{r}'), F('Observaciones', f'J{r}:L{r}')]) for n, r in (('internas', 23), ('externas', 25))],
+    fields('Tipos', [F('Tipo de válvula de línea', 'B31:D31'), F('Tipo de controlador', 'G31:H31'), F('Tipo de actuador', 'J31:L31'), sel('Tipo de válvulas manuales', 'C38:D38', ['ESFÉRICA', 'MTL', 'ESFÉRICA / MTL'])]),
+    sina('Válvula de línea', [('Engrase', 33), ('Operación', 34), ('Purgado de fondo de válvula', 35), ('Verificación de sellos de válvula', 36)], 'C', 'D'),
+    sina('Válvulas manuales', [('Prueba de válvula', 40), ('Limpieza', 41), ('Engrase / lubricación', 42), ('Engrase / operador', 43)], 'C', 'D'),
+    sina('Controlador', [(q, 33 + i) for i, q in enumerate(('Filtro de alta presión', 'Válvula de 4 vías', 'Piloto diferencial', 'Orificio calibrado', 'Válvula de retención', 'Drenadores', 'Reguladores de presión', 'PSV', 'Manómetros', 'Válvula de bloqueo', 'Conexiones neumáticas', 'Gabinete'))], 'G', 'H'),
+    sina('Actuador', [('Verificación de estanqueidad', 33), ('Verificación del sistema override', 34), ('Verificación de mecanismo', 35)], 'K', 'L'),
+    sina('Telemedición', [('Tensión de panel', 38), ('Verificación de cierre', 39), ('Verificación de apertura', 40), ('Tensión de batería', 41)], 'K', 'L'),
+    fields('Telemedición · voltaje', [num(l, f'J{r}') for l, r in (('Tensión de panel (V)', 38), ('Verificación de cierre (V)', 39), ('Verificación de apertura (V)', 40), ('Tensión de batería (V)', 41))]),
+    dict(t='check', title='Cierre de la tarea', opts={'SI': 'Realizado'}, mark='box', items=[dict(n='', q='Check out de la instalación', k='0!c.F46', m={'SI': '0!F46'})]),
+    fields('Observaciones', [area('Observaciones', 'A50:L54')])],
+    dict(base='B10:D10', gasoducto='B12:D12', inst='G10:I10', fecha='L10', equipo='G12:I12', aviso='D57:F57', om='D58:F58', resp='D59:F59'), [('Responsable', 'D60:F60')], icon='engrase', colw={0: {'L': 1.9}}, nofoot=1)
 form('TE-IT-V-0346-F05', VA, 'TE-IT-V-0346-F05', 'Line break · Check out de válvula', 'TE_IT_V_0346_F05', [('TE-IT-V-0346-F05',)], [
     fields('Ubicación', [F('Progresiva', 'E13:G13', prog=1)]),
     check('Check out', range(22, 46), dict(SI='F', NA='G'), 'H:L', txt='B', mark='box', lab={'SI': 'SÍ', 'NA': 'N/A'})],

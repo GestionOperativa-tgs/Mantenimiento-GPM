@@ -4,7 +4,7 @@ App web instalable (PWA) para que el personal de mantenimiento complete los form
 
 **Uso:** abrir https://gestionoperativa-tgs.github.io/Mantenimiento-GPM/ en Chrome (Android) o Safari (iPhone) y elegir "Agregar a pantalla de inicio".
 
-- Se elige la actividad (PM, TTCC, Válvulas, Oficial de Gasoducto, PAT, Planta, PSMA) y después el formulario: 41 en total.
+- Se elige la actividad (PM, TTCC, Válvulas, Oficial de Gasoducto, PAT, Planta, PSMA) y después el formulario: 42 en total.
 - El PDF es el formulario original completado, más un anexo con fotos o firmas cuando hace falta.
 - Las actas con cálculo usan las mismas fórmulas del Excel.
 - Los datos quedan en el teléfono (IndexedDB) hasta que se comparte el PDF.

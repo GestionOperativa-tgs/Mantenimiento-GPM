@@ -214,6 +214,8 @@ def build_xlsx(f):
                     if any('Caterpillar' in t.String for t in (hc.LeftText, hc.CenterText, hc.RightText)): setattr(ns, side + 'IsOn', False)
                     else: setattr(ns, f'RightPage{side}Content', hc)
             for p in ('PrintHeaders', 'PrintGrid', 'PrintAnnotations'): setattr(ns, p, False)
+            if f.get('nofoot'): ns.HeaderIsOn = ns.FooterIsOn = False   # pie de página del Excel con código viejo
+            for col, z in f.get('colw', {}).get(i, {}).items(): q = s.Columns.getByName(col); q.Width = int(q.Width * z)   # columnas donde no entra el dato
             if i not in prot: s.PageStyle = nm
             s.setPrintAreas((a,)); s.setPrintTitleRows(False); s.setPrintTitleColumns(False)
             if i not in prot: s.removeAllManualPageBreaks()
@@ -396,7 +398,7 @@ def finish(f, res):
     f['need'] = spec.NEED.get(f['id'], {})
     f['optsheets'] = [i for i, d in enumerate(f['sheets']) if len(d) > 2 and d[2] and d[2].get('opt')]
     f['optpages'] = [i for i, d in enumerate(f['sheets']) if len(d) > 2 and d[2] and d[2].get('optp')]
-    for x in ('sheets', 'src', 'settext', 'fill', 'static', 'state', 'noout'): f.pop(x, None)
+    for x in ('sheets', 'src', 'settext', 'fill', 'static', 'state', 'noout', 'colw', 'nofoot'): f.pop(x, None)
     return miss
 sc = {}
 os.makedirs(APP + '/pdf', exist_ok=True); os.makedirs(APP + '/js', exist_ok=True); old = {}
